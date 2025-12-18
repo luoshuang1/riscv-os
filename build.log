@@ -1,0 +1,41 @@
+make build --directory=kernel
+make[1]: Entering directory '/home/luoshuang/riscv-os/task4/kernel'
+make build --directory=boot/
+make[2]: Entering directory '/home/luoshuang/riscv-os/task4/kernel/boot'
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -I ../../include -c entry.S
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -I ../../include -c main.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -I ../../include -c start.c
+make[2]: Leaving directory '/home/luoshuang/riscv-os/task4/kernel/boot'
+make build --directory=dev/
+make[2]: Entering directory '/home/luoshuang/riscv-os/task4/kernel/dev'
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -I ../../include -c plic.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -I ../../include -c timer.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -I ../../include -c uart.c
+make[2]: Leaving directory '/home/luoshuang/riscv-os/task4/kernel/dev'
+make build --directory=lib/
+make[2]: Entering directory '/home/luoshuang/riscv-os/task4/kernel/lib'
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -I ../../include -c print.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -I ../../include -c spinlock.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -I ../../include -c str.c
+make[2]: Leaving directory '/home/luoshuang/riscv-os/task4/kernel/lib'
+make build --directory=mem/
+make[2]: Entering directory '/home/luoshuang/riscv-os/task4/kernel/mem'
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -I ../../include -c pmem.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -I ../../include -c vmem.c
+make[2]: Leaving directory '/home/luoshuang/riscv-os/task4/kernel/mem'
+make build --directory=proc/
+make[2]: Entering directory '/home/luoshuang/riscv-os/task4/kernel/proc'
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -I ../../include -c cpu.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -I ../../include -c proc.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -I ../../include -c swtch.S
+make[2]: Leaving directory '/home/luoshuang/riscv-os/task4/kernel/proc'
+make build --directory=trap/
+make[2]: Entering directory '/home/luoshuang/riscv-os/task4/kernel/trap'
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -I ../../include -c trampoline.S
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -I ../../include -c trap.S
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -I ../../include -c trap_kernel.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -I ../../include -c trap_user.c
+make[2]: Leaving directory '/home/luoshuang/riscv-os/task4/kernel/trap'
+riscv64-linux-gnu-ld -z max-page-size=4096 -T kernel.ld -o ../kernel-qemu.elf ./boot/entry.o ./boot/main.o ./boot/start.o ./dev/plic.o ./dev/timer.o ./dev/uart.o ./lib/print.o ./lib/spinlock.o ./lib/str.o ./mem/pmem.o ./mem/vmem.o ./proc/cpu.o ./proc/proc.o ./proc/swtch.o ./trap/trampoline.o ./trap/trap.o ./trap/trap_kernel.o ./trap/trap_user.o
+riscv64-linux-gnu-objcopy -O binary ../kernel-qemu.elf ../kernel-qemu
+make[1]: Leaving directory '/home/luoshuang/riscv-os/task4/kernel'
